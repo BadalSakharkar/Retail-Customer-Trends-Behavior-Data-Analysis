@@ -54,7 +54,6 @@ LIMIT 5;
 
 SELECT customer_segment, count(*) AS "Number of Customers" 
 FROM (
-    -- This inner query is the subquery
     SELECT 
     CASE 
         WHEN previous_purchases = 1 THEN 'New'
@@ -62,7 +61,7 @@ FROM (
         ELSE 'Loyal'
         END AS customer_segment
     FROM customer
-) AS customer_type -- Subqueries require an alias
+) AS customer_type
 GROUP BY customer_segment;
 
 
